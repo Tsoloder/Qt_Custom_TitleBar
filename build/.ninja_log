@@ -1,0 +1,23 @@
+# ninja log v5
+0	2004	1782207161196403778	CMakeFiles/QtCustomTitleBar.dir/src/customtitlebar.cpp.o	6bfdecaac7247bbc
+0	2048	1782207161241404553	CMakeFiles/QtCustomTitleBar.dir/src/framelesswindow.cpp.o	a451d7e6af00963b
+0	2111	1782207161304405639	CMakeFiles/QtCustomTitleBar.dir/src/main.cpp.o	7679a32dae887524
+2004	2821	1782207162014417868	CMakeFiles/QtCustomTitleBar.dir/src/windowcontrols.cpp.o	2d492190892f2304
+2	4	1782207193361957817	src/moc_customtitlebar.cpp	5fe04b7e855f3f68
+2	4	1782207193361957817	/workspace/build/src/moc_customtitlebar.cpp	5fe04b7e855f3f68
+2	4	1782207193362957835	src/moc_framelesswindow.cpp	7d99af8be5712053
+2	4	1782207193362957835	/workspace/build/src/moc_framelesswindow.cpp	7d99af8be5712053
+2	5	1782207193363957852	src/moc_windowcontrols.cpp	9f0a20d86f28ff
+2	5	1782207193363957852	/workspace/build/src/moc_windowcontrols.cpp	9f0a20d86f28ff
+5	2015	1782207195372992457	CMakeFiles/QtCustomTitleBar.dir/src/main.cpp.o	7679a32dae887524
+5	2095	1782207195452993835	CMakeFiles/QtCustomTitleBar.dir/src/customtitlebar.cpp.o	6bfdecaac7247bbc
+5	2144	1782207195501994679	CMakeFiles/QtCustomTitleBar.dir/src/framelesswindow.cpp.o	a451d7e6af00963b
+2144	3791	1782207197149023048	CMakeFiles/QtCustomTitleBar.dir/src/moc_customtitlebar.cpp.o	6c1690e1b02cace4
+2015	3861	1782207197219024254	CMakeFiles/QtCustomTitleBar.dir/src/windowcontrols.cpp.o	2d492190892f2304
+1	2001	1782207218840396674	CMakeFiles/QtCustomTitleBar.dir/src/framelesswindow.cpp.o	a451d7e6af00963b
+1	2028	1782207218867397139	CMakeFiles/QtCustomTitleBar.dir/src/main.cpp.o	7679a32dae887524
+1	2103	1782207218941398413	CMakeFiles/QtCustomTitleBar.dir/src/customtitlebar.cpp.o	6bfdecaac7247bbc
+2001	3399	1782207220238420754	CMakeFiles/QtCustomTitleBar.dir/src/titlebarconfig.cpp.o	c8a57e77c6d1b34f
+2028	3455	1782207220294421719	CMakeFiles/QtCustomTitleBar.dir/src/moc_framelesswindow.cpp.o	e74c18c77e251860
+2103	3705	1782207220545426042	CMakeFiles/QtCustomTitleBar.dir/src/moc_windowcontrols.cpp.o	78a79b1af800690a
+3705	3913	1782207220750429573	QtCustomTitleBar	a8344c63e90eae0e
