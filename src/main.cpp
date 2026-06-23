@@ -16,15 +16,15 @@ int main(int argc, char *argv[])
     window.setWindowTitle("Qt Custom Title Bar");
     window.resize(800, 600);
 
-    QWidget *centralWidget = new QWidget(&window);
-    QVBoxLayout *layout = new QVBoxLayout(centralWidget);
+    QWidget *contentArea = window.contentArea();
+    QVBoxLayout *layout = new QVBoxLayout(contentArea);
     layout->setContentsMargins(20, 20, 20, 20);
     layout->setSpacing(15);
 
-    QLabel *label = new QLabel("自定义标题栏示例", centralWidget);
+    QLabel *label = new QLabel("自定义标题栏示例", contentArea);
     label->setStyleSheet("font-size: 20px; font-weight: bold; color: #ffffff;");
 
-    QLabel *infoLabel = new QLabel(centralWidget);
+    QLabel *infoLabel = new QLabel(contentArea);
     infoLabel->setText(
         "支持的功能：\n"
         "- 拖拽移动窗口\n"
@@ -38,7 +38,7 @@ int main(int argc, char *argv[])
     infoLabel->setStyleSheet("color: #cccccc; font-size: 13px;");
     infoLabel->setWordWrap(true);
 
-    QPushButton *btn = new QPushButton("测试按钮", centralWidget);
+    QPushButton *btn = new QPushButton("测试按钮", contentArea);
     btn->setStyleSheet(R"(
         QPushButton {
             background-color: #0078d4;
@@ -60,8 +60,7 @@ int main(int argc, char *argv[])
     layout->addWidget(infoLabel);
     layout->addWidget(btn, 0, Qt::AlignCenter);
 
-    centralWidget->setStyleSheet("background-color: #2d2d30;");
-    window.setCentralWidget(centralWidget);
+    contentArea->setStyleSheet("background-color: #2d2d30;");
 
     window.show();
 

@@ -1,4 +1,5 @@
 #include "windowcontrols.h"
+#include <QDebug>
 
 WindowControls::WindowControls(QWidget *parent)
     : QWidget(parent)
@@ -35,17 +36,20 @@ void WindowControls::setupButtonStyles()
             height: 32px;
             border: none;
             background: transparent;
-            icon-size: 10px;
+            color: white;
+            font-family: "Segoe UI", sans-serif;
+            font-size: 16px;
+            font-weight: bold;
         }
         QPushButton:hover#minimizeButton,
         QPushButton:hover#maximizeButton {
-            background: rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.1);
         }
         QPushButton:hover#closeButton {
             background: #E81123;
         }
         QPushButton:pressed {
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.2);
         }
         QPushButton:pressed#closeButton {
             background: #F1707A;
@@ -54,13 +58,9 @@ void WindowControls::setupButtonStyles()
 
     setStyleSheet(styleSheet);
 
-    QIcon minIcon = QIcon::fromTheme("window-minimize", QIcon(":/icons/minimize.png"));
-    QIcon maxIcon = QIcon::fromTheme("window-maximize", QIcon(":/icons/maximize.png"));
-    QIcon closeIcon = QIcon::fromTheme("window-close", QIcon(":/icons/close.png"));
-
-    m_minBtn->setIcon(minIcon);
-    m_maxBtn->setIcon(maxIcon);
-    m_closeBtn->setIcon(closeIcon);
+    m_minBtn->setText("—");
+    m_maxBtn->setText("□");
+    m_closeBtn->setText("×");
 }
 
 void WindowControls::connectSignals()
@@ -93,10 +93,7 @@ void WindowControls::connectSignals()
 
 void WindowControls::updateMaximizeButton(bool isMaximized)
 {
-    QIcon icon = isMaximized
-        ? QIcon::fromTheme("window-restore", QIcon(":/icons/restore.png"))
-        : QIcon::fromTheme("window-maximize", QIcon(":/icons/maximize.png"));
-    m_maxBtn->setIcon(icon);
+    m_maxBtn->setText(isMaximized ? "❐" : "□");
 }
 
 void WindowControls::setButtonSize(int size)
@@ -107,17 +104,20 @@ void WindowControls::setButtonSize(int size)
             height: %2px;
             border: none;
             background: transparent;
-            icon-size: 10px;
+            color: white;
+            font-family: "Segoe UI", sans-serif;
+            font-size: 16px;
+            font-weight: bold;
         }
         QPushButton:hover#minimizeButton,
         QPushButton:hover#maximizeButton {
-            background: rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.1);
         }
         QPushButton:hover#closeButton {
             background: #E81123;
         }
         QPushButton:pressed {
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.2);
         }
         QPushButton:pressed#closeButton {
             background: #F1707A;

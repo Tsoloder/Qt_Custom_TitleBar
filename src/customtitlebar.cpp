@@ -3,11 +3,17 @@
 #include <QPainter>
 #include <QMouseEvent>
 #include <QScreen>
+#include <QDebug>
 
 CustomTitleBar::CustomTitleBar(QWidget *parent)
     : QWidget(parent), m_height(TitleBarConfig::baseHeight())
 {
-    setAttribute(Qt::WA_StyledBackground);
+    setAutoFillBackground(true);
+
+    QPalette pal = palette();
+    pal.setColor(QPalette::Window, QColor(45, 45, 48));
+    pal.setColor(QPalette::WindowText, Qt::white);
+    setPalette(pal);
 
     m_layout = new QHBoxLayout(this);
     m_layout->setContentsMargins(10, 0, 0, 0);
@@ -20,6 +26,7 @@ CustomTitleBar::CustomTitleBar(QWidget *parent)
     m_titleLabel = new QLabel(this);
     m_titleLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     m_titleLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    m_titleLabel->setStyleSheet("color: white; font-family: 'Segoe UI', sans-serif; font-size: 12px;");
 
     m_controls = new WindowControls(this);
 
@@ -27,20 +34,10 @@ CustomTitleBar::CustomTitleBar(QWidget *parent)
     m_layout->addWidget(m_titleLabel);
     m_layout->addWidget(m_controls);
 
-    QString styleSheet = QString(R"(
-        QWidget {
-            background-color: #1e1e1e;
-            color: #ffffff;
-            font-family: "Segoe UI", sans-serif;
-            font-size: 12px;
-        }
-        QLabel {
-            background: transparent;
-        }
-    )");
-
-    setStyleSheet(styleSheet);
     setFixedHeight(m_height);
+    setMinimumWidth(200);
+
+    qDebug() << "CustomTitleBar created, height:" << m_height << "minWidth:" << minimumWidth();
 }
 
 QString CustomTitleBar::title() const
@@ -98,9 +95,11 @@ void CustomTitleBar::mouseDoubleClickEvent(QMouseEvent *event)
 void CustomTitleBar::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
-    
+
     QPainter painter(this);
-    painter.setPen(Qt::transparent);
-    painter.setBrush(QColor(30, 30, 30));
-    painter.drawRect(rect());
+    painter.fillRect(rect(), QColor(45, 45, 48));
+
+    // 绘制底部边框线
+    painter.setPen(QColor(60, 60, 63));
+    painter.drawLine(0, height() - 1, width(), height() - 1);
 }

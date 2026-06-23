@@ -4,12 +4,14 @@
 #include <QWindow>
 #include <QScreen>
 #include <QApplication>
+#include <QVBoxLayout>
+#include <QWidget>
+#include <QDebug>
 
 FramelessWindow::FramelessWindow(QWidget *parent)
-    : QMainWindow(parent), m_isDragging(false), m_resizeBorderWidth(8)
+    : QMainWindow(parent), m_contentArea(nullptr), m_isDragging(false), m_resizeBorderWidth(8)
 {
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint | Qt::WindowSystemMenuHint);
-    setAttribute(Qt::WA_TranslucentBackground);
     setAttribute(Qt::WA_DeleteOnClose);
 
     initTitleBar();
@@ -18,20 +20,47 @@ FramelessWindow::FramelessWindow(QWidget *parent)
 void FramelessWindow::initTitleBar()
 {
     m_titleBar = new CustomTitleBar(this);
-    setMenuWidget(m_titleBar);
+
+    QWidget *centralContainer = new QWidget(this);
+    QVBoxLayout *mainLayout = new QVBoxLayout(centralContainer);
+    mainLayout->setContentsMargins(0, 0, 0, 0);
+    mainLayout->setSpacing(0);
+    mainLayout->addWidget(m_titleBar);
+
+    m_contentArea = new QWidget(centralContainer);
+    m_contentArea->setObjectName("contentArea");
+    mainLayout->addWidget(m_contentArea, 1);
+
+    setCentralWidget(centralContainer);
 
     connect(m_titleBar, &CustomTitleBar::doubleClicked, this, &FramelessWindow::onTitleBarDoubleClicked);
+
+    qDebug() << "TitleBar created with height:" << m_titleBar->height();
+    qDebug() << "TitleBar geometry:" << m_titleBar->geometry();
+}
+
+CustomTitleBar *FramelessWindow::titleBar() const
+{
+    return m_titleBar;
+}
+
+QWidget *FramelessWindow::contentArea() const
+{
+    return m_contentArea;
+}
+
+void FramelessWindow::showEvent(QShowEvent *event)
+{
+    QMainWindow::showEvent(event);
+
+    qDebug() << "Window shown, titleBar geometry:" << m_titleBar->geometry();
+    qDebug() << "Window size:" << size();
 
     QWindow *window = windowHandle();
     if (window) {
         connect(window, &QWindow::screenChanged, this, &FramelessWindow::onScreenChanged);
         onScreenChanged(window->screen());
     }
-}
-
-CustomTitleBar *FramelessWindow::titleBar() const
-{
-    return m_titleBar;
 }
 
 void FramelessWindow::mousePressEvent(QMouseEvent *event)
