@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="hana_logo.svg">resources/icons/hana_logo.svg</file>
+        <file alias="title_collapse_left.svg">resources/icons/title_collapse_left.svg</file>
+        <file alias="title_collapse_right.svg">resources/icons/title_collapse_right.svg</file>
+        <file alias="window_minimize.svg">resources/icons/window_minimize.svg</file>
+        <file alias="window_maximize.svg">resources/icons/window_maximize.svg</file>
+        <file alias="window_restore.svg">resources/icons/window_restore.svg</file>
+        <file alias="window_close.svg">resources/icons/window_close.svg</file>
+    </qresource>
+</RCC>

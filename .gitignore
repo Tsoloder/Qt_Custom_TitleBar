@@ -1,0 +1,29 @@
+# Build outputs
+build/
+*-Debug/
+*-Release/
+debug/
+release/
+
+# Qt Creator / Qt generated user files
+.qtcreator/
+*.user
+*.user.*
+*.autosave
+
+# Visual Studio
+.vs/
+*.suo
+*.VC.db
+*.VC.VC.opendb
+x64/
+Win32/
+
+# Generated Qt files
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# OS files
+.DS_Store
+Thumbs.db
